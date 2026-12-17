@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI-Finder: das passende Werkzeug wählen – Fit in… Nutzung der KI für Lehrkräfte</title><style>
+:root{--ink:#14303a;--petrol:#0f5e63;--petrol2:#e3f1f0;--amber:#e09b2d;--amber2:#fdf2df;--red:#b23a3a;--green:#2e7d4f;--yellow:#c99a06;--grey:#5b6b70;--line:#cfdcdc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f6f9f9;line-height:1.5}
+header{background:var(--petrol);color:#fff;padding:18px 20px}
+header .kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{margin:.2rem 0 0;font-size:1.45rem}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.hint{background:var(--amber2);border-radius:10px;padding:10px 14px;font-size:.95rem}
+h2{font-size:1.15rem;margin:.2rem 0 .6rem;color:var(--petrol)}
+label.opt{display:block;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+label.opt:hover{background:var(--petrol2)}
+label.opt.ok{border-color:var(--green);background:#e6f4ea}
+label.opt.bad{border-color:var(--red);background:#fbeaea}
+.fb{margin-top:8px;font-size:.93rem;display:none}
+.fb.show{display:block}
+button{font:inherit;background:var(--petrol);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin:6px 6px 0 0}
+button.sec{background:#fff;color:var(--petrol);border:1px solid var(--petrol)}
+button:hover{filter:brightness(1.1)}
+.score{font-weight:700;font-size:1.1rem;margin-top:10px}
+textarea,input[type=text],select{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:70px}
+.sent{cursor:pointer;padding:2px 3px;border-radius:4px}
+.sent:hover{background:var(--petrol2)}
+.sent.mark{background:#ffd9a8;text-decoration:underline wavy var(--red)}
+.sent.okmark{background:#e6f4ea}
+.sent.miss{background:#fbeaea;outline:2px dashed var(--red)}
+.amp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.amp button{min-width:90px}
+.amp .g{background:var(--green)}.amp .y{background:var(--yellow)}.amp .r{background:var(--red)}
+.amp button.sel{outline:3px solid var(--ink)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;background:var(--petrol2);color:var(--petrol);margin-right:6px}
+footer{max-width:860px;margin:0 auto;padding:0 16px 30px;color:var(--grey);font-size:.8rem}
+a{color:var(--petrol)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile:hover{border-color:var(--petrol)}
+.tile b{color:var(--petrol)}
+pre.out{white-space:pre-wrap;background:#f0f5f5;border-radius:8px;padding:12px;font-size:.92rem}
+.check li.ok{color:var(--green)}.check li.no{color:var(--red)}
+@media print{header{background:#fff;color:#000}button{display:none}}
+</style></head>
+<body><header><div class="kicker">Übung 6 · Modul 5</div><h1>KI-Finder: das passende Werkzeug wählen</h1></header>
+<main><div class="hint"><b>Teil A – Entscheidungsbaum:</b> Klicken Sie sich zur passenden Werkzeugkategorie. Genannte Produkte sind Beispiele (Stand Dezember 2026), keine Empfehlung oder Freigabe; vor dienstlicher Nutzung die Vorgaben von KM und Schule prüfen.</div>
+<div class="card" id="tree"></div>
+<div class="card"><h2>Teil B – Zuordnung</h2><div id="mt"></div><button onclick="checkM()">Prüfen</button><div class="score" id="scM"></div></div></main>
+<footer>Lehrgang „Fit in… Nutzung der KI für Lehrkräfte“ · Ulrich Schmalz, StD · Stand: Dezember 2026 · <a href="index.html">Zur Übersicht</a></footer>
+<script>const TR={"start": {"q": "Was wollen Sie tun?", "o": [["Texte/Materialien erstellen oder überarbeiten", "pb"], ["Fakten recherchieren – mit nachprüfbaren Belegen", "rech"], ["Mit eigenen Dokumenten arbeiten (zusammenfassen, Fragen dazu stellen)", "doc"], ["Bilder/Grafiken erzeugen", "bild"], ["Übersetzen (z. B. Elternbrief)", "ueb"], ["Schülerinnen und Schüler sollen selbst mit KI arbeiten", "sus"]]}, "pb": {"q": "Enthält Ihre Eingabe Bezug zu Schülerinnen und Schülern, Eltern oder Kollegium (auch indirekt)?", "o": [["Ja, oder ich bin unsicher", "r_land"], ["Nein, rein fachlich/didaktisch", "r_text"]]}, "doc": {"q": "Sind die Dokumente schulintern oder personenbezogen?", "o": [["Ja", "r_land_doc"], ["Nein – frei verfügbare oder eigene, nicht-personenbezogene Texte", "r_doc"]]}, "sus": {"q": "Ist ein Werkzeug durch Land/Schule für Lernende freigegeben?", "o": [["Ja (z. B. telli nach Freischaltung durch die Schulleitung)", "r_sus"], ["Nein / weiß nicht", "r_sus_no"]]}, "rech": "r_rech", "bild": "r_bild", "ueb": "r_ueb"};const RS={"r_land": "<b>Landesangebote nutzen:</b> telli (SCHULE@BW) oder F13 (Digitaler Arbeitsplatz). Trotzdem Personenbezug so weit wie möglich entfernen. Keine Gesundheits-, Noten- oder Förderdaten mit Namen.", "r_text": "<b>Allgemeiner Chatbot</b> mit leistungsfähigem Modell: dienstlich vorzugsweise telli/F13; daneben – nur ohne Personenbezug – kommerzielle Chatbots (z. B. ChatGPT, Claude, Gemini, Le Chat, Copilot). Mit KAFKA-Prompt arbeiten, Ergebnis fachlich prüfen.", "r_land_doc": "<b>Nur freigegebene Umgebung:</b> Dokumente in F13 bzw. in telli-Assistenten hinterlegen – vorher anonymisieren. Keine schulinternen Dokumente in private Konten hochladen.", "r_doc": "<b>Dokumentbasiertes Werkzeug</b> (antwortet nur aus Ihren Quellen, mit Stellenverweisen), z. B. NotebookLM oder Assistenten-Funktionen in telli/F13. Vorteil: weniger Halluzinationen, Belege prüfbar. Urheberrecht der Texte beachten.", "r_rech": "<b>Such-KI mit Quellenangaben</b> (z. B. Perplexity; für Studienlage Elicit oder Consensus). Jede Quelle im Original öffnen – Such-KIs können Belege falsch zuordnen. Für Lehrplanfragen: Primärquellen (Bildungsplan BW, KM, ZSL) direkt nutzen.", "r_bild": "<b>Bildgenerator</b> (z. B. in Schulplattformen wie fobizz, oder Adobe Firefly). Keine realen Personen aus dem Schulumfeld darstellen, Kennzeichnung „KI-generiert“, Lizenzbedingungen prüfen. Hinweis: telli bietet (Stand Ende 2025) keinen Bildgenerator.", "r_ueb": "<b>Spezialisierte Übersetzungs-KI</b> (z. B. DeepL) oder Chatbot mit Auftrag „einfache Sprache“. Namen entfernen; Rückübersetzung zur Kontrolle; bei wichtigen Inhalten Sprachmittler einbeziehen.", "r_sus": "<b>Freigegebene Lernumgebung</b> mit Leitplanken einrichten (telli-Lernszenario, Lernbegleiter-Prompt ohne Lösungsverrat), Regeln besprechen, Nutzung reflektieren lassen.", "r_sus_no": "<b>Nicht mit privaten SuS-Konten arbeiten.</b> Alternativen: KI-Ergebnisse vorführen (Lehrkraft-Demo), ausgedruckte KI-Antworten kritisch analysieren lassen oder Freischaltung bei der Schulleitung anregen."};const M=[["Sie brauchen drei aktuelle Studien zur Wirksamkeit von Hausaufgaben – mit Links.", "rech"], ["Sie möchten zu Ihrem eigenen 20-seitigen Skript Verständnisfragen erzeugen.", "doc"], ["Ein Elternbrief soll auf Arabisch und Türkisch vorliegen.", "ueb"], ["Sie brauchen ein Tafelbild-Schema und drei Einstiegsideen zur Französischen Revolution.", "text"], ["Ihre Klasse soll mit einem Tutor üben, der keine Lösungen verrät.", "sus"], ["Sie benötigen ein Titelbild für ein Arbeitsheft.", "bild"]];const C={"text": "Allgemeiner Chatbot (telli/F13 bzw. ohne Personenbezug kommerziell)", "rech": "Such-KI mit Quellenangaben", "doc": "Dokumentbasiertes Werkzeug", "ueb": "Übersetzungs-KI", "sus": "Freigegebene Lernumgebung mit Leitplanken", "bild": "Bildgenerator"};
+const tree=document.getElementById('tree');let path=[];
+function show(k){if(typeof TR[k]==='string')k=TR[k];
+ if(k.startsWith('r_')){tree.innerHTML=`<span class="pill">Empfehlung</span><p>${RS[k]}</p><button class="sec" onclick="show('start')">Neu starten</button>`;return}
+ const n=TR[k];tree.innerHTML=`<h2>${n.q}</h2>`+n.o.map(o=>`<label class="opt" onclick="show('${o[1]}')">${o[0]}</label>`).join('')}
+show('start');
+const mt=document.getElementById('mt');
+M.forEach((m,i)=>{const d=document.createElement('div');d.style.margin='12px 0';d.innerHTML=`<b>${i+1}.</b> ${m[0]}<select id="m${i}"><option value="">– Kategorie –</option>`+Object.entries(C).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')+`</select><div class="fb" id="mf${i}"></div>`;mt.appendChild(d)});
+function checkM(){let n=0;M.forEach((m,i)=>{const v=document.getElementById('m'+i).value;const f=document.getElementById('mf'+i);if(v===m[1]){n++;f.innerHTML='✔ passt.'}else f.innerHTML='✘ Passender: '+C[m[1]];f.classList.add('show')});document.getElementById('scM').textContent=`${n} von ${M.length} richtig`}
+</script></body></html>

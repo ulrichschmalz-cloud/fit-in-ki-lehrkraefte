@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grundlagen- und Rechtscheck – Fit in… Nutzung der KI für Lehrkräfte</title><style>
+:root{--ink:#14303a;--petrol:#0f5e63;--petrol2:#e3f1f0;--amber:#e09b2d;--amber2:#fdf2df;--red:#b23a3a;--green:#2e7d4f;--yellow:#c99a06;--grey:#5b6b70;--line:#cfdcdc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f6f9f9;line-height:1.5}
+header{background:var(--petrol);color:#fff;padding:18px 20px}
+header .kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{margin:.2rem 0 0;font-size:1.45rem}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.hint{background:var(--amber2);border-radius:10px;padding:10px 14px;font-size:.95rem}
+h2{font-size:1.15rem;margin:.2rem 0 .6rem;color:var(--petrol)}
+label.opt{display:block;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+label.opt:hover{background:var(--petrol2)}
+label.opt.ok{border-color:var(--green);background:#e6f4ea}
+label.opt.bad{border-color:var(--red);background:#fbeaea}
+.fb{margin-top:8px;font-size:.93rem;display:none}
+.fb.show{display:block}
+button{font:inherit;background:var(--petrol);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin:6px 6px 0 0}
+button.sec{background:#fff;color:var(--petrol);border:1px solid var(--petrol)}
+button:hover{filter:brightness(1.1)}
+.score{font-weight:700;font-size:1.1rem;margin-top:10px}
+textarea,input[type=text],select{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:70px}
+.sent{cursor:pointer;padding:2px 3px;border-radius:4px}
+.sent:hover{background:var(--petrol2)}
+.sent.mark{background:#ffd9a8;text-decoration:underline wavy var(--red)}
+.sent.okmark{background:#e6f4ea}
+.sent.miss{background:#fbeaea;outline:2px dashed var(--red)}
+.amp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.amp button{min-width:90px}
+.amp .g{background:var(--green)}.amp .y{background:var(--yellow)}.amp .r{background:var(--red)}
+.amp button.sel{outline:3px solid var(--ink)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;background:var(--petrol2);color:var(--petrol);margin-right:6px}
+footer{max-width:860px;margin:0 auto;padding:0 16px 30px;color:var(--grey);font-size:.8rem}
+a{color:var(--petrol)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile:hover{border-color:var(--petrol)}
+.tile b{color:var(--petrol)}
+pre.out{white-space:pre-wrap;background:#f0f5f5;border-radius:8px;padding:12px;font-size:.92rem}
+.check li.ok{color:var(--green)}.check li.no{color:var(--red)}
+@media print{header{background:#fff;color:#000}button{display:none}}
+</style></head>
+<body><header><div class="kicker">Übung 1 · Modul 1</div><h1>Grundlagen- und Rechtscheck</h1></header>
+<main><div class="hint">10 Fragen zu Funktionsweise, Grenzen und Rechtsrahmen. Wählen Sie jeweils eine Antwort und klicken Sie am Ende auf <b>Auswerten</b>.</div><div id="quiz"></div></main>
+<footer>Lehrgang „Fit in… Nutzung der KI für Lehrkräfte“ · Ulrich Schmalz, StD · Stand: Dezember 2026 · <a href="index.html">Zur Übersicht</a></footer>
+<script>
+function renderQuiz(id, data){
+  const box=document.getElementById(id);
+  data.forEach((q,i)=>{
+    const c=document.createElement('div');c.className='card';
+    let h=`<h2>${i+1}. ${q.q}</h2>`;
+    q.o.forEach((o,j)=>{h+=`<label class="opt"><input type="radio" name="${id}q${i}" value="${j}"> ${o}</label>`});
+    h+=`<div class="fb" id="${id}fb${i}"></div>`;
+    c.innerHTML=h;box.appendChild(c);
+  });
+  const b=document.createElement('div');
+  b.innerHTML=`<button onclick="checkQuiz('${id}')">Auswerten</button><button class="sec" onclick="location.reload()">Neu starten</button><div class="score" id="${id}score"></div>`;
+  box.appendChild(b);
+  window['_'+id]=data;
+}
+function checkQuiz(id){
+  const data=window['_'+id];let p=0;
+  data.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="${id}q${i}"]:checked`);
+    const labels=document.querySelectorAll(`input[name="${id}q${i}"]`);
+    labels.forEach(r=>r.parentElement.classList.remove('ok','bad'));
+    labels[q.a].parentElement.classList.add('ok');
+    if(sel&&+sel.value!==q.a) sel.parentElement.classList.add('bad');
+    if(sel&&+sel.value===q.a) p++;
+    const fb=document.getElementById(id+'fb'+i);fb.innerHTML=(sel&&+sel.value===q.a?'✔ Richtig. ':'✘ ')+q.e;fb.classList.add('show');
+  });
+  document.getElementById(id+'score').textContent=`Ergebnis: ${p} von ${data.length} richtig`;
+}
+renderQuiz('quiz',[{"q": "Wie erzeugt ein großes Sprachmodell (LLM) seine Antworten im Kern?", "o": ["Es schlägt die Antwort in einer geprüften Datenbank nach.", "Es berechnet Wort für Wort (Token für Token) die wahrscheinlichste Fortsetzung auf Basis gelernter Muster.", "Es versteht die Frage wie ein Mensch und recherchiert dann im Internet.", "Es kopiert passende Textstellen aus seinen Trainingsdaten."], "a": 1, "e": "LLMs sagen die wahrscheinlichste Fortsetzung voraus. Deshalb klingen Antworten flüssig, sind aber nicht automatisch wahr („Halluzinationen“)."}, {"q": "Was ist eine „Halluzination“ im KI-Kontext?", "o": ["Ein technischer Absturz des Systems.", "Eine plausibel klingende, aber sachlich falsche oder erfundene Aussage – z. B. eine nicht existierende Quelle.", "Eine absichtliche Täuschung durch den Anbieter.", "Ein Bild, das die KI ohne Auftrag erzeugt."], "a": 1, "e": "Typisch sind erfundene Zitate, Jahreszahlen oder Literaturangaben. Faustregel: Jede Tatsachenbehauptung, die im Unterricht verwendet wird, prüft die Lehrkraft."}, {"q": "Welcher KI-Chatbot steht seit Oktober 2025 allen Schulen in Baden-Württemberg über SCHULE@BW zur Verfügung?", "o": ["AIS.chat (bis Mai 2026: telli)", "ByLKI", "EmuGPT", "Fürst Stochastikus"], "a": 0, "e": "AIS.chat (bis 19. Mai 2026 „telli“, Umbenennung aus markenrechtlichen Gründen) ist der länderübergreifend beauftragte Chatbot (FWU). In BW wird er über SCHULE@BW angeboten; die Schulleitung schaltet ihn frei. Daneben gibt es die Landes-KI F13 für Lehrkräfte mit Digitalem Arbeitsplatz."}, {"q": "Was verlangt Art. 4 der EU-KI-Verordnung (KI-Kompetenz)?", "o": ["Ein Verbot von KI für Lehrkräfte.", "Dass Betreiber und Anbieter Maßnahmen ergreifen, um die KI-Kompetenz der Personen zu fördern, die in ihrem Auftrag KI-Systeme nutzen.", "Eine staatliche Prüfung für jede Lehrkraft.", "Dass Schülerinnen und Schüler KI erst ab 18 Jahren nutzen dürfen."], "a": 1, "e": "Art. 4 gilt seit 2. Februar 2025; der Digital Omnibus (in Kraft seit 27.07.2026) hat die Formulierung abgeschwächt, die Pflicht aber nicht abgeschafft. Fortbildungen wie diese gehören zu solchen Maßnahmen."}, {"q": "Wie stuft die KI-Verordnung KI-Systeme ein, die Lernergebnisse bewerten oder über den Zugang zu Bildung entscheiden?", "o": ["Als minimales Risiko", "Als Hochrisiko-Systeme (Anhang III, Bildung)", "Als verbotene Praktik", "Gar nicht – Bildung ist ausgenommen"], "a": 1, "e": "Bildung ist ein Hochrisiko-Bereich nach Anhang III. Die konkreten Hochrisiko-Pflichten gelten nach dem Omnibus ab 2. Dezember 2027. Pädagogisch gilt unabhängig davon: Die Bewertung verantwortet die Lehrkraft."}, {"q": "Welche Praxis ist nach Art. 5 KI-VO in Bildungseinrichtungen grundsätzlich verboten?", "o": ["KI-gestützte Übersetzung von Elternbriefen", "Emotionserkennung (z. B. Aufmerksamkeitsmessung per Webcam)", "Erstellen von Quizfragen", "Zusammenfassen eines Fachtextes"], "a": 1, "e": "Emotionserkennung am Arbeitsplatz und in Bildungseinrichtungen ist – außer aus medizinischen oder Sicherheitsgründen – verboten (seit 2. Februar 2025)."}, {"q": "Welche Daten gehören grundsätzlich NICHT in einen nicht von Schule/Land freigegebenen KI-Dienst?", "o": ["Ein selbst geschriebener Arbeitsauftrag ohne Namen", "Personenbezogene Daten von Schülerinnen und Schülern (Namen, Noten, Diagnosen, Förderbedarf)", "Ein gemeinfreier Text von Goethe", "Die Frage nach Ideen für einen Stundeneinstieg"], "a": 1, "e": "Personenbezogene, insbesondere besonders schützenswerte Daten (z. B. Gesundheit, LRS-Diagnosen) haben in privaten Konten kommerzieller Dienste nichts zu suchen. Auch bei freigegebenen Tools gilt: so wenig Personenbezug wie möglich."}, {"q": "Warum unterscheiden sich KI-Tools für dieselbe Aufgabe oft deutlich?", "o": ["Weil alle dasselbe Modell nutzen, aber verschiedene Farben haben.", "Wegen unterschiedlicher Modelle, Trainingsstände, Zugriff auf Web/Dokumente, Kontextlänge und Voreinstellungen (System-Prompts).", "Weil kostenlose Tools immer schlechter sind.", "Es gibt keine nennenswerten Unterschiede."], "a": 1, "e": "Darum lohnt sich die „passgenaue“ Wahl: Ein Tool mit Quellenanbindung für Recherche, ein dokumentbasiertes Tool für eigene Materialien, ein freigegebenes Tool für alles mit Schulbezug."}, {"q": "Was ist beim Einsatz von KI-Feedback auf Schülertexte pädagogisch und rechtlich der richtige Grundsatz?", "o": ["Die KI vergibt die Note, die Lehrkraft unterschreibt.", "Die KI liefert höchstens einen Entwurf; Bewertung und Notengebung verantwortet die Lehrkraft (Human in the Loop).", "KI-Feedback ist grundsätzlich unzulässig.", "Feedback darf nur auf Englisch erfolgen."], "a": 1, "e": "In Baden-Württemberg wird z. B. im Fach Deutsch holistisch korrigiert – ein Gesamteindruck, den nur die Lehrkraft bilden kann. KI kann beim Formulieren von Hinweisen helfen."}, {"q": "Welche Aussage zur Wirkung von KI auf das Lernen ist durch Studien gestützt?", "o": ["KI verbessert immer das Lernen.", "Ungesteuerte KI-Nutzung kann Übungsleistung steigern, aber das nachhaltige Lernen schwächen; KI mit lernförderlichen Leitplanken (z. B. Tutor, der nicht die Lösung verrät) mildert das ab.", "KI hat keinerlei Einfluss auf Lernen.", "Nur Bild-KIs beeinflussen das Lernen."], "a": 1, "e": "Bastani et al. (PNAS 2025) zeigten bei Mathematik-Lernenden: Mit freiem GPT-4-Zugang besser im Üben, danach ohne KI schlechter; ein Tutor mit Leitplanken neutralisierte den Effekt weitgehend."}]);</script></body></html>

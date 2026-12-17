@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAFKA-Prompt-Baukasten – Fit in… Nutzung der KI für Lehrkräfte</title><style>
+:root{--ink:#14303a;--petrol:#0f5e63;--petrol2:#e3f1f0;--amber:#e09b2d;--amber2:#fdf2df;--red:#b23a3a;--green:#2e7d4f;--yellow:#c99a06;--grey:#5b6b70;--line:#cfdcdc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f6f9f9;line-height:1.5}
+header{background:var(--petrol);color:#fff;padding:18px 20px}
+header .kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{margin:.2rem 0 0;font-size:1.45rem}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.hint{background:var(--amber2);border-radius:10px;padding:10px 14px;font-size:.95rem}
+h2{font-size:1.15rem;margin:.2rem 0 .6rem;color:var(--petrol)}
+label.opt{display:block;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+label.opt:hover{background:var(--petrol2)}
+label.opt.ok{border-color:var(--green);background:#e6f4ea}
+label.opt.bad{border-color:var(--red);background:#fbeaea}
+.fb{margin-top:8px;font-size:.93rem;display:none}
+.fb.show{display:block}
+button{font:inherit;background:var(--petrol);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin:6px 6px 0 0}
+button.sec{background:#fff;color:var(--petrol);border:1px solid var(--petrol)}
+button:hover{filter:brightness(1.1)}
+.score{font-weight:700;font-size:1.1rem;margin-top:10px}
+textarea,input[type=text],select{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:70px}
+.sent{cursor:pointer;padding:2px 3px;border-radius:4px}
+.sent:hover{background:var(--petrol2)}
+.sent.mark{background:#ffd9a8;text-decoration:underline wavy var(--red)}
+.sent.okmark{background:#e6f4ea}
+.sent.miss{background:#fbeaea;outline:2px dashed var(--red)}
+.amp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.amp button{min-width:90px}
+.amp .g{background:var(--green)}.amp .y{background:var(--yellow)}.amp .r{background:var(--red)}
+.amp button.sel{outline:3px solid var(--ink)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;background:var(--petrol2);color:var(--petrol);margin-right:6px}
+footer{max-width:860px;margin:0 auto;padding:0 16px 30px;color:var(--grey);font-size:.8rem}
+a{color:var(--petrol)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile:hover{border-color:var(--petrol)}
+.tile b{color:var(--petrol)}
+pre.out{white-space:pre-wrap;background:#f0f5f5;border-radius:8px;padding:12px;font-size:.92rem}
+.check li.ok{color:var(--green)}.check li.no{color:var(--red)}
+@media print{header{background:#fff;color:#000}button{display:none}}
+</style></head>
+<body><header><div class="kicker">Übung 2 · Modul 2</div><h1>KAFKA-Prompt-Baukasten</h1></header>
+<main>
+<div class="hint">Bauen Sie einen Prompt nach dem <b>KAFKA-Schema</b>: <b>K</b>ontext – <b>A</b>uftrag – <b>F</b>ormat – <b>K</b>riterien – <b>A</b>bgleich. Der Baukasten setzt Ihren Prompt zusammen und gibt eine Rückmeldung zur Vollständigkeit. Personenbezogene Daten gehören nicht hinein.</div>
+<div class="card"><h2>K – Kontext</h2><p>Fach, Klassenstufe, Schulart, Vorwissen, Bildungsplanbezug, Lerngruppe (ohne Namen).</p>
+<textarea id="k1" placeholder="z. B. Biologie, Klasse 8, Gymnasium Baden-Württemberg (G9); Vorwissen: Zellaufbau; 24 SuS, davon 3 mit DaZ-Förderbedarf (B1)."></textarea></div>
+<div class="card"><h2>A – Auftrag</h2><p>Was genau soll die KI tun? Mit Lernziel bzw. Kompetenz.</p>
+<textarea id="a1" placeholder="z. B. Erstelle ein Arbeitsblatt zur Fotosynthese. Lernziel: Die SuS können Ausgangsstoffe und Produkte benennen und die Wortgleichung erklären."></textarea></div>
+<div class="card"><h2>F – Format</h2><p>Form, Umfang, Gliederung, Niveaustufen, Ausgabeart (Tabelle, Liste …).</p>
+<textarea id="f1" placeholder="z. B. 1 Seite, 3 Aufgaben mit steigendem Niveau (Operatoren nennen/erklären/beurteilen), Lösungen getrennt am Ende, Glossar mit 6 Fachbegriffen."></textarea></div>
+<div class="card"><h2>K – Kriterien</h2><p>Qualitätsansprüche: Fachsprache, sprachliche Einfachheit, Quellen, was vermieden werden soll.</p>
+<textarea id="k2" placeholder="z. B. fachlich korrekt nach Schulbuchniveau, Sätze höchstens 15 Wörter, keine erfundenen Zahlen, Fachbegriffe fett."></textarea></div>
+<div class="card"><h2>A – Abgleich</h2><p>Bitten Sie die KI, ihr Ergebnis selbst zu prüfen, Unsicherheiten zu kennzeichnen oder Rückfragen zu stellen.</p>
+<textarea id="a2" placeholder="z. B. Stelle mir zuerst bis zu 3 Rückfragen. Markiere danach alle Aussagen, bei denen du unsicher bist, mit [prüfen]."></textarea></div>
+<button onclick="build()">Prompt zusammensetzen &amp; prüfen</button><button class="sec" onclick="example()">Beispiel laden</button>
+<div class="card" id="res" style="display:none"><h2>Ihr Prompt</h2><pre class="out" id="out"></pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('out').textContent);this.textContent='Kopiert ✔'">In die Zwischenablage</button>
+<h2 style="margin-top:14px">Rückmeldung</h2><ul class="check" id="chk"></ul></div>
+</main>
+<footer>Lehrgang „Fit in… Nutzung der KI für Lehrkräfte“ · Ulrich Schmalz, StD · Stand: Dezember 2026 · <a href="index.html">Zur Übersicht</a></footer>
+<script>
+const ids=['k1','a1','f1','k2','a2'];
+function v(i){return document.getElementById(i).value.trim()}
+function build(){
+ const all=ids.map(v).join(' ').toLowerCase();
+ const parts=[['Kontext',v('k1')],['Auftrag',v('a1')],['Format',v('f1')],['Qualitätskriterien',v('k2')],['Abgleich',v('a2')]];
+ document.getElementById('out').textContent=parts.filter(p=>p[1]).map(p=>`### ${p[0]}\n${p[1]}`).join('\n\n');
+ const tests=[
+  [/klasse|jahrgang|stufe|ks1|ks2|kursstufe/.test(all),'Klassenstufe/Lerngruppe genannt'],
+  [/fach|deutsch|mathe|bio|chemie|physik|geschichte|englisch|ethik|religion|geo|kunst|musik|sport|latein|franz/.test(all),'Fach genannt'],
+  [/lernziel|kompetenz|können|sollen|bildungsplan/.test(all),'Lernziel/Kompetenz bzw. Bildungsplanbezug formuliert'],
+  [/seite|aufgabe|tabelle|liste|wörter|minuten|niveau|format/.test(all),'Format/Umfang festgelegt'],
+  [/niveau|differenz|gestuft|einfach|daz|lrs|förder/.test(all),'Differenzierung/Heterogenität berücksichtigt'],
+  [/korrekt|quelle|erfunden|prüf|unsicher|rückfrage/.test(all),'Prüfauftrag/Qualitätssicherung eingebaut'],
+  [!/\b(herr|frau)\s+[A-ZÄÖÜ]|\bnote[n]?\s*[1-6]\b|diagnose|adresse|geburtsdatum/i.test(ids.map(v).join(' ')),'Keine erkennbaren personenbezogenen Daten (bitte trotzdem selbst prüfen!)'],
+  [v('a1').length>40,'Auftrag ausreichend präzise (mehr als ein Stichwort)']
+ ];
+ document.getElementById('chk').innerHTML=tests.map(t=>`<li class="${t[0]?'ok':'no'}">${t[0]?'✔':'✘'} ${t[1]}</li>`).join('')+
+ `<li><b>${tests.filter(t=>t[0]).length} von ${tests.length} Qualitätsmerkmalen erfüllt.</b> Die Prüfung ist eine Stichwortheuristik – entscheidend bleibt Ihr fachliches Urteil.</li>`;
+ document.getElementById('res').style.display='block';
+}
+function example(){
+ const ex=['Geschichte, Klasse 9, Gymnasium Baden-Württemberg (G9). Thema: Weimarer Republik, Krisenjahr 1923. Vorwissen: Versailler Vertrag. Lerngruppe mit großer Leistungsspanne, zwei Lernende mit DaZ (B1).',
+ 'Erstelle eine Lernaufgabe zur Hyperinflation 1923. Lernziel: Die SuS können Ursachen und Folgen der Inflation erklären und deren Auswirkungen auf das Vertrauen in die Republik beurteilen (Bildungsplanbezug: Prozessbezogene Kompetenzen Analyse/Urteil).',
+ 'Drei Niveaustufen (Basis/Standard/Experte) mit Operatoren nennen – erklären – beurteilen; je 1 Aufgabe; Basis mit Satzanfängen; Glossar mit 8 Begriffen; Erwartungshorizont getrennt am Ende; maximal 1,5 Seiten.',
+ 'Fachlich korrekt; keine erfundenen Zahlen oder Zitate – wenn Zahlen, dann gerundet und als „ca.“ markiert; einfache Sprache auf Basisniveau (Sätze unter 15 Wörtern); keine Quellen erfinden.',
+ 'Stelle mir vor dem Erstellen bis zu 3 Rückfragen. Kennzeichne nach dem Entwurf alle Tatsachenbehauptungen, die ich prüfen sollte, mit [prüfen].'];
+ ids.forEach((i,n)=>document.getElementById(i).value=ex[n]);build();
+}
+</script></body></html>

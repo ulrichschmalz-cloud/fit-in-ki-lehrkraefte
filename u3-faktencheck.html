@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faktencheck: Halluzinationen aufspüren – Fit in… Nutzung der KI für Lehrkräfte</title><style>
+:root{--ink:#14303a;--petrol:#0f5e63;--petrol2:#e3f1f0;--amber:#e09b2d;--amber2:#fdf2df;--red:#b23a3a;--green:#2e7d4f;--yellow:#c99a06;--grey:#5b6b70;--line:#cfdcdc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f6f9f9;line-height:1.5}
+header{background:var(--petrol);color:#fff;padding:18px 20px}
+header .kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{margin:.2rem 0 0;font-size:1.45rem}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.hint{background:var(--amber2);border-radius:10px;padding:10px 14px;font-size:.95rem}
+h2{font-size:1.15rem;margin:.2rem 0 .6rem;color:var(--petrol)}
+label.opt{display:block;padding:8px 10px;margin:6px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+label.opt:hover{background:var(--petrol2)}
+label.opt.ok{border-color:var(--green);background:#e6f4ea}
+label.opt.bad{border-color:var(--red);background:#fbeaea}
+.fb{margin-top:8px;font-size:.93rem;display:none}
+.fb.show{display:block}
+button{font:inherit;background:var(--petrol);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;margin:6px 6px 0 0}
+button.sec{background:#fff;color:var(--petrol);border:1px solid var(--petrol)}
+button:hover{filter:brightness(1.1)}
+.score{font-weight:700;font-size:1.1rem;margin-top:10px}
+textarea,input[type=text],select{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:70px}
+.sent{cursor:pointer;padding:2px 3px;border-radius:4px}
+.sent:hover{background:var(--petrol2)}
+.sent.mark{background:#ffd9a8;text-decoration:underline wavy var(--red)}
+.sent.okmark{background:#e6f4ea}
+.sent.miss{background:#fbeaea;outline:2px dashed var(--red)}
+.amp{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.amp button{min-width:90px}
+.amp .g{background:var(--green)}.amp .y{background:var(--yellow)}.amp .r{background:var(--red)}
+.amp button.sel{outline:3px solid var(--ink)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;background:var(--petrol2);color:var(--petrol);margin-right:6px}
+footer{max-width:860px;margin:0 auto;padding:0 16px 30px;color:var(--grey);font-size:.8rem}
+a{color:var(--petrol)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile:hover{border-color:var(--petrol)}
+.tile b{color:var(--petrol)}
+pre.out{white-space:pre-wrap;background:#f0f5f5;border-radius:8px;padding:12px;font-size:.92rem}
+.check li.ok{color:var(--green)}.check li.no{color:var(--red)}
+@media print{header{background:#fff;color:#000}button{display:none}}
+</style></head>
+<body><header><div class="kicker">Übung 3 · Modul 2</div><h1>Faktencheck: Halluzinationen aufspüren</h1></header>
+<main><div class="hint">Klicken Sie alle Sätze an, die Sie für <b>falsch oder nicht belegt</b> halten. Danach <b>Prüfen</b>. Ziel: das Auge für typische Halluzinationsmuster schärfen (vermischte Fakten, erfundene Quellen, Scheingenauigkeit).</div><div id="texts"></div>
+<button onclick="check()">Prüfen</button><button class="sec" onclick="location.reload()">Neu starten</button><div class="score" id="score"></div><div id="expl"></div></main>
+<footer>Lehrgang „Fit in… Nutzung der KI für Lehrkräfte“ · Ulrich Schmalz, StD · Stand: Dezember 2026 · <a href="index.html">Zur Übersicht</a></footer>
+<script>const T=[{"t": "Text A – KI-Entwurf: Kurzporträt Goethe (für Klasse 8)", "s": [["Johann Wolfgang von Goethe wurde 1749 in Frankfurt am Main geboren.", 0, ""], ["Sein Briefroman „Die Leiden des jungen Werthers“ erschien 1774 und machte ihn berühmt.", 0, ""], ["1775 folgte er einer Einladung des Herzogs Carl August nach Weimar.", 0, ""], ["„Faust. Der Tragödie erster Teil“ wurde 1790 veröffentlicht.", 1, "Falsch: 1790 erschien „Faust. Ein Fragment“; der erste Teil der Tragödie erschien 1808. Typischer Fehler: verwandte Fakten werden vermischt."], ["1902 erhielt Goethe postum den Literaturnobelpreis.", 1, "Erfunden: Der Nobelpreis wird nicht postum verliehen; Goethe starb 1832. Plausibel klingende Ehrungen sind ein Halluzinationsmuster."], ["Gemeinsam mit Friedrich Schiller prägte er die Weimarer Klassik.", 0, ""], ["Laut einer Studie von Müller (2019) lesen 78 % der Jugendlichen Goethe freiwillig.", 1, "Erfundene Quelle mit Scheingenauigkeit (Prozentzahl). Ohne prüfbare Angabe nie übernehmen."], ["Goethe starb 1832 in Weimar.", 0, ""]]}, {"t": "Text B – KI-Entwurf: Merktext Fotosynthese (für Klasse 7)", "s": [["Bei der Fotosynthese wandeln Pflanzen Lichtenergie in chemische Energie um.", 0, ""], ["Ausgangsstoffe sind Kohlenstoffdioxid und Wasser.", 0, ""], ["Als Nebenprodukt entsteht Stickstoff, der an die Luft abgegeben wird.", 1, "Falsch: Es entsteht Sauerstoff."], ["Die Fotosynthese findet in den Mitochondrien der Pflanzenzellen statt.", 1, "Falsch: Ort sind die Chloroplasten; in den Mitochondrien läuft die Zellatmung ab."], ["Der grüne Farbstoff Chlorophyll absorbiert vor allem rotes und blaues Licht.", 0, ""], ["Vereinfacht gilt: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ (mit Lichtenergie).", 0, ""]]}];
+const box=document.getElementById('texts');
+T.forEach((t,i)=>{const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<h2>${t.t}</h2><p>`+t.s.map((s,j)=>`<span class="sent" data-i="${i}" data-j="${j}">${s[0]}</span>`).join(' ')+'</p>';box.appendChild(c)});
+document.querySelectorAll('.sent').forEach(e=>e.onclick=()=>e.classList.toggle('mark'));
+function check(){let hit=0,fa=0,tot=0;let ex='';
+ document.querySelectorAll('.sent').forEach(e=>{const s=T[e.dataset.i].s[e.dataset.j];const m=e.classList.contains('mark');
+  e.classList.remove('miss','okmark');
+  if(s[1]){tot++;if(m){hit++;e.classList.add('okmark')}else e.classList.add('miss');ex+=`<li><b>${s[0]}</b><br>${s[2]}</li>`}
+  else if(m){fa++;e.classList.add('miss')}});
+ document.getElementById('score').textContent=`Gefunden: ${hit} von ${tot} Fehlern · Fehlalarme: ${fa}`;
+ document.getElementById('expl').innerHTML='<div class="card"><h2>Erläuterungen</h2><ul>'+ex+'</ul><p><b>Merke:</b> Gestrichelt rot = übersehen oder Fehlalarm, grün = richtig erkannt. Prüfstrategie: Fakten gegen Schulbuch/Primärquelle abgleichen; Quellenangaben immer im Original aufrufen.</p></div>';}
+</script></body></html>
